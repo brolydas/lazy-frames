@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { background: #140129; color: #caff61; font-family: var(--font-archivo), system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+::selection { background: #caff61; color: #140129; }
+.page { background: var(--bg); }
+
+.top { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  padding: clamp(18px, 3vw, 34px) clamp(20px, 4vw, 56px); }
+.mark { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; font-weight: 900; font-size: 23px; letter-spacing: -.055em; color: var(--chrome-fg); }
+.mark > span { display: flex; gap: 5px; }
+.mark b { font-weight: 500; }
+.frame-mark { width: 27px; height: 27px; flex: none; }
+.talk { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 18px; border-radius: 999px; border: 1px solid var(--chrome-fg);
+  background: var(--chrome-fg); color: var(--chrome-bg); font-weight: 600; font-size: 13px; cursor: pointer; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.talk svg { width: 17px; height: 17px; }
+.talk:hover { transform: translateY(-2px); }
+.talk:active { transform: translateY(0) scale(.97); }
+.tagline { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--chrome-fg); }
+.site-link { color: var(--chrome-fg); font-size: 12px; font-weight: 500; letter-spacing: .015em; opacity: .65; }
+.pd-help-static { display: none; }
+
+@media (max-width: 700px) {
+  .mark { font-size: 19px; gap: 9px; }
+  .frame-mark { width: 23px; height: 23px; }
+  .talk { padding: 10px 13px; font-size: 12px; gap: 7px; white-space: nowrap; }
+  .talk svg { width: 14px; height: 14px; }
+  .tagline { font-size: 10px; letter-spacing: .12em; text-wrap: balance; }
+  .site-link { font-size: 11px; }
+}
+@media (max-width: 360px) {
+  .talk svg { display: none; }
+  .top { gap: 12px; padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .talk { transition: none; }
+}
